@@ -1,11 +1,36 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSB Akademi | Sınav Merkezi</title><style>
 :root{--navy:#14283f;--gold:#c7a45b;--bg:#f2f5f8;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui;color:#202d3b}header{background:var(--navy);color:white;padding:24px max(18px,calc((100% - 1100px)/2));border-bottom:4px solid var(--gold)}main{max-width:1100px;margin:24px auto;padding:0 16px}.bar,.panel,nav,.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.layout{display:grid;grid-template-columns:200px 1fr;gap:16px}nav button{display:block;width:100%;text-align:left;border:0;background:white;color:#202d3b;padding:11px;border-radius:8px;cursor:pointer}nav button.active,nav button:hover{background:#edf2f7;color:var(--navy)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat strong{display:block;font-size:25px}.muted{color:#687789}.panel{margin-bottom:14px}.panel h2{margin:0 0 12px}button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-weight:650}button.secondary{background:#eaf0f5;color:var(--navy)}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:13px;font-weight:650}.q{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0}.opts{display:grid;gap:7px}.opts label{display:flex;gap:8px}.opts input{width:auto}.hidden{display:none!important}.notice{background:#fff7e5;border:1px solid #ead8aa;padding:12px;border-radius:9px;margin-bottom:16px}.badge{font-size:12px;background:#eaf0f5;padding:4px 8px;border-radius:20px}.timer{color:#b33;font-weight:800}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}footer{text-align:center;color:#687789;padding:22px;font-size:12px}@media(max-width:700px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+
+.pdf-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:#f7f9fb;border:1px solid var(--line);border-radius:9px}
+.pdf-tools .field{flex:1 1 190px;margin:0}.pdf-tools button{flex:0 0 auto}.pdf-check{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}.pdf-check input{width:auto}
+#print-area{display:none}
+@media print{
+ @page{size:A4 portrait;margin:14mm 13mm 18mm}
+ body{background:#fff!important}
+ body>*:not(#print-area){display:none!important}
+ #print-area{display:block!important;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;line-height:1.35}
+ .print-title{text-align:center;margin:0 0 2mm;font-size:14pt;font-weight:700}
+ .print-subtitle{text-align:center;margin:0 0 7mm;font-size:11pt;font-weight:700;letter-spacing:.08em}
+ .print-student{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm 6mm;margin:0 0 7mm;padding:4mm;border:1px solid #333}
+ .print-field{min-height:8mm;font-size:8.5pt}.print-line{display:inline-block;min-width:25mm;border-bottom:1px solid #555;height:4mm}
+ .print-columns{column-count:2;column-gap:8mm;column-fill:auto}
+ .print-question{display:inline-block;width:100%;break-inside:avoid;page-break-inside:avoid;margin:0 0 5mm;padding:0 0 3mm;border-bottom:1px solid #ddd}
+ .print-question-title{margin:0 0 2mm;font-weight:700}
+ .print-options{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 3mm;font-size:8.7pt}
+ .print-option{break-inside:avoid}
+ .print-answer-key{break-before:page;page-break-before:always}
+ .print-answer-key h2{text-align:center;font-size:13pt;margin:0 0 7mm}
+ .print-answer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+ .print-answer{padding:2mm;border:1px solid #bbb;text-align:center}
+ .print-footer{position:fixed;left:0;right:0;bottom:-12mm;display:flex;justify-content:space-between;border-top:1px solid #888;padding-top:2mm;font-size:8pt}
+ .print-footer:after{content:"Sayfa " counter(page) " / " counter(pages)}
+}
 </style></head><body><header><h1>MSB Akademi · Sınav ve Değerlendirme Merkezi</h1><div>Demo sürüm 1.0</div></header><main>
 <div class="bar"><b>Demo rolü:</b><select id="role" style="width:auto"><option value="admin">Sistem yöneticisi</option><option value="trainer">Eğitmen</option><option value="staff">Personel</option></select><button class="secondary" id="reset">Demo verilerini sıfırla</button></div>
 <div class="notice">Bu prototip gerçek kurumsal sistem değildir. Giriş doğrulaması ve sunucu tarafı yetkilendirme bulunmaz. Gerçek personel veya hassas kurum verisi girmeyin.</div>
 <div class="layout"><nav><button class="active" data-page="home">Genel Bakış</button><button data-page="questions">Soru Havuzu</button><button data-page="exams">Sınav Yönetimi</button><button data-page="take">Sınava Katıl</button><button data-page="results">Sonuçlar</button></nav><section>
 <div id="home" class="page"><div class="stats"><div class="stat">Soru<strong id="sq">0</strong></div><div class="stat">Sınav<strong id="se">0</strong></div><div class="stat">Tamamlanan<strong id="sr">0</strong></div><div class="stat">Ortalama<strong id="sa">%0</strong></div></div><div class="panel"><h2>Hoş geldiniz</h2><p class="muted">Soru hazırlayın, sınav oluşturun, süreli sınav çözün ve sonuçları inceleyin.</p></div></div>
-<div id="questions" class="page hidden"><div class="panel"><h2>Soru ekle</h2><form id="qform"><div class="field"><label>Soru</label><textarea id="qt" required></textarea></div><div class="grid"><div class="field"><label>Kategori</label><input id="qc" required></div><div class="field"><label>Zorluk</label><select id="ql"><option>Kolay</option><option selected>Orta</option><option>Zor</option></select></div></div><div class="grid" id="opts"></div><div class="field"><label>Doğru seçenek</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><button>Kaydet</button></form></div><div class="panel"><h2>Soru havuzu</h2><div id="qlist"></div></div></div>
+<div id="questions" class="page hidden"><div class="panel"><h2>Soru ekle</h2><form id="qform"><div class="field"><label>Soru</label><textarea id="qt" required></textarea></div><div class="grid"><div class="field"><label>Kategori</label><input id="qc" required></div><div class="field"><label>Zorluk</label><select id="ql"><option>Kolay</option><option selected>Orta</option><option>Zor</option></select></div></div><div class="grid" id="opts"></div><div class="field"><label>Doğru seçenek</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><button>Kaydet</button></form></div><div class="panel"><h2>Soru havuzu</h2><div class="pdf-tools"><div class="field"><label for="pdfTitle">Eğitim / sınav adı</label><input id="pdfTitle" type="text" placeholder="Eğitim adını yazın"></div><div class="field"><label for="pdfDuration">Sınav süresi (dakika)</label><input id="pdfDuration" type="number" min="1" value="30"></div><label class="pdf-check"><input id="pdfAnswerKey" type="checkbox"> Cevap anahtarını ekle</label><button type="button" id="generatePdf">PDF sınav kâğıdı hazırla</button></div><div id="qlist"></div></div></div>
 <div id="exams" class="page hidden"><div class="panel"><h2>Sınav oluştur</h2><form id="eform"><div class="grid"><div class="field"><label>Sınav adı</label><input id="en" required></div><div class="field"><label>Süre (dakika)</label><input id="ed" type="number" min="1" value="10"></div><div class="field"><label>Geçme puanı</label><input id="ep" type="number" min="0" max="100" value="70"></div><div class="field"><label>Soru sayısı</label><input id="ec" type="number" min="1" value="5"></div></div><button>Sınavı oluştur</button></form></div><div class="panel"><h2>Sınav listesi</h2><div id="elist"></div></div></div>
 <div id="take" class="page hidden"><div class="panel"><h2>Yayındaki sınavlar</h2><div id="picker"></div><div id="test" class="hidden"></div></div></div>
 <div id="results" class="page hidden"><div class="panel"><h2>Sonuç raporları</h2><div id="rlist"></div></div></div>
@@ -38,5 +63,26 @@ function delQ(id){if(confirm('Soru silinsin mi?')){db.qs=db.qs.filter(q=>q.id!==
 function start(id){let ex=db.es.find(e=>e.id===id),qs=ex.ids.map(id=>db.qs.find(q=>q.id===id)).filter(Boolean);if(!qs.length)return alert('Sınavda soru yok.');active={ex,qs};seconds=ex.d*60;$('picker').classList.add('hidden');$('test').classList.remove('hidden');$('test').innerHTML='<div class="field"><label>Katılımcı adı (demo)</label><input id="person" placeholder="Demo Katılımcı"></div><div class="timer" id="timer"></div><form id="answers">'+qs.map((q,i)=>'<div class="q"><b>'+(i+1)+'. '+esc(q.t)+'</b><div class="opts">'+q.o.map((o,j)=>'<label><input type="radio" name="q'+q.id+'" value="'+j+'">'+ 'ABCD'[j]+'. '+esc(o)+'</label>').join('')+'</div></div>').join('')+'<button>Sınavı bitir</button></form>';$('answers').onsubmit=ev=>{ev.preventDefault();finish(false)};tick();clock=setInterval(()=>{seconds--;tick();if(seconds<=0)finish(true)},1000)}
 function tick(){if($('timer'))$('timer').textContent='Kalan süre: '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
 function finish(auto){if(!active)return;clearInterval(clock);let correct=0;active.qs.forEach(q=>{let v=document.querySelector('input[name="q'+q.id+'"]:checked');if(v&&+v.value===q.a)correct++});let score=Math.round(correct/active.qs.length*100),passed=score>=active.ex.p;db.rs.push({person:$('person').value||'Demo Katılımcı',exam:active.ex.n,score,pass:passed});save();active=null;$('test').classList.add('hidden');$('picker').classList.remove('hidden');alert('Sınav tamamlandı. Puan: %'+score+' ('+correct+'/'+(db.rs.length?db.rs[db.rs.length-1].score===score?Math.round(score===0?0:correct*100/score):0:0)+')\n'+(auto?'Süre doldu. ':'')+(passed?'Başarılı':'Başarısız'));go('results')}
+
+function makeExamPdf(){
+  if(!Array.isArray(db.qs)||!db.qs.length){alert('PDF hazırlamak için önce soru ekleyin.');return}
+  const title=$('pdfTitle').value.trim()||'Eğitim / Sınav Adı';
+  const duration=Math.max(1,Number($('pdfDuration').value)||30);
+  const includeAnswers=$('pdfAnswerKey').checked;
+  let area=document.getElementById('print-area');
+  if(!area){area=document.createElement('div');area.id='print-area';document.body.appendChild(area)}
+  const questions=db.qs.map((q,i)=>{
+    const options=(q.o||[]).map((option,j)=>'<div class="print-option"><b>'+('ABCD'[j]||'')+'.</b> '+esc(option)+'</div>').join('');
+    return '<article class="print-question"><p class="print-question-title">'+(i+1)+'. '+esc(q.t)+'</p><div class="print-options">'+options+'</div></article>';
+  }).join('');
+  const answerKey=includeAnswers?'<section class="print-answer-key"><h2>CEVAP ANAHTARI</h2><div class="print-answer-grid">'+db.qs.map((q,i)=>'<div class="print-answer"><b>'+(i+1)+'. Soru:</b> '+('ABCD'[q.a]||'—')+'</div>').join('')+'</div></section>':'';
+  area.innerHTML='<h1 class="print-title">'+esc(title)+'</h1><p class="print-subtitle">SINAV SORULARI</p><section class="print-student"><div class="print-field">Adı Soyadı: <span class="print-line"></span></div><div class="print-field">Rütbesi: <span class="print-line"></span></div><div class="print-field">Birliği: <span class="print-line"></span></div><div class="print-field">Tarih: <span class="print-line"></span></div><div class="print-field">Sınav Süresi: <b>'+duration+' dakika</b></div><div class="print-field">İmza: <span class="print-line"></span></div></section><section class="print-columns">'+questions+'</section>'+answerKey+'<div class="print-footer"><span>'+esc(title)+'</span></div>';
+  const previousTitle=document.title;
+  document.title=title+' - Sınav Soruları';
+  window.addEventListener('afterprint',function restorePrint(){area.remove();document.title=previousTitle;window.removeEventListener('afterprint',restorePrint)},{once:true});
+  window.print();
+}
+$('generatePdf').addEventListener('click',makeExamPdf);
+
 render();
 </script></body></html>
